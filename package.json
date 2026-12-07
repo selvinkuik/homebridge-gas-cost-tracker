@@ -1,0 +1,32 @@
+{
+  "name": "homebridge-gas-cost-tracker",
+  "displayName": "Gas Cost Tracker",
+  "version": "0.1.0",
+  "description": "Records thermostat heating state and hot water switch state every minute into SQLite and exposes a REST API reporting estimated gas cost.",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=18.15.0",
+    "homebridge": ">=1.6.0"
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "gas",
+    "thermostat",
+    "energy"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.5.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/node": "^20.14.0",
+    "homebridge": "^1.8.0",
+    "typescript": "^5.4.0"
+  }
+}

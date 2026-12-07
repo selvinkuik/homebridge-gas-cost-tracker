@@ -1,0 +1,90 @@
+{
+  "pluginAlias": "GasCostTracker",
+  "pluginType": "platform",
+  "singular": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "default": "Gas Cost Tracker",
+        "required": true
+      },
+      "thermostat": {
+        "title": "Thermostat (service name or uniqueId)",
+        "type": "string",
+        "description": "The name of the thermostat as shown in Homebridge, or its uniqueId. Its CurrentHeatingCoolingState is read.",
+        "required": true
+      },
+      "hotWaterSwitch": {
+        "title": "Hot water switch (service name or uniqueId)",
+        "type": "string",
+        "description": "The name of the switch that represents hot water on/off.",
+        "required": true
+      },
+      "gasPricePencePerM3": {
+        "title": "Gas price (pence per cubic metre)",
+        "type": "number",
+        "minimum": 0,
+        "required": true
+      },
+      "standingChargePencePerDay": {
+        "title": "Standing charge (pence per day)",
+        "type": "number",
+        "minimum": 0,
+        "required": true
+      },
+      "boilerRateM3PerMin": {
+        "title": "Boiler rate (cubic metres per minute)",
+        "type": "number",
+        "minimum": 0,
+        "required": true
+      },
+      "vatRate": {
+        "title": "VAT rate (%)",
+        "type": "number",
+        "minimum": 0,
+        "required": true
+      },
+      "homebridgeUiUrl": {
+        "title": "Homebridge UI URL",
+        "type": "string",
+        "default": "http://localhost:8581",
+        "description": "Base URL of homebridge-config-ui-x, used to read accessory state."
+      },
+      "homebridgeUiUsername": {
+        "title": "Homebridge UI username",
+        "type": "string",
+        "description": "Leave blank if the UI is configured with authentication disabled."
+      },
+      "homebridgeUiPassword": {
+        "title": "Homebridge UI password",
+        "type": "string",
+        "format": "password"
+      },
+      "apiHost": {
+        "title": "REST API bind address",
+        "type": "string",
+        "default": "127.0.0.1"
+      },
+      "apiPort": {
+        "title": "REST API port",
+        "type": "integer",
+        "default": 8591,
+        "minimum": 1,
+        "maximum": 65535
+      },
+      "apiToken": {
+        "title": "REST API bearer token (optional)",
+        "type": "string",
+        "description": "If set, requests must send 'Authorization: Bearer <token>'."
+      },
+      "databasePath": {
+        "title": "SQLite database path (optional)",
+        "type": "string",
+        "description": "Defaults to <homebridge storage>/gas-cost-tracker.db"
+      }
+    }
+  }
+}
